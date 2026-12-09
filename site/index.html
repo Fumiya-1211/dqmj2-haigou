@@ -104,6 +104,7 @@ summary { cursor: pointer; color: var(--color-accent); font-size: var(--text-sm)
 details ol, details ul { margin: var(--space-xs) 0 0; padding-left: 1.4em; font-size: var(--text-sm); }
 details li { margin: 0 0 var(--space-2xs); }
 
+h3.sub { margin-top: var(--space-xl); }
 .answer { font-size: var(--text-xl); font-weight: 700; margin: var(--space-md) 0; }
 .answer em { font-style: normal; color: var(--color-accent); }
 
@@ -448,6 +449,34 @@ footer a { color: var(--color-muted); }
   <p>雪山の<strong>メタルスライム</strong>が、エリア3・7・11（昼夜）に野生でいます。配合に必要なレベル10まで上げるのに使えます。</p>
 </div>
 
+<h2>スカウトアイテム（<span class="m">しもふりにく</span>）は、どこで手に入る？</h2>
+<p class="answer">答え：<em><span class="m">ブオーンJr.</span>の前には手に入りません</em>。</p>
+<p>ジョーカー2の道具の一覧に出てくるスカウト用の肉は<strong><span class="m">しもふりにく</span></strong>だけです。効果は<strong>スカウトの成功率を10%上げる</strong>で、1回の戦闘で使えるのは1個までです。</p>
+<ul class="plain">
+  <li><strong>飛行船の「<span class="m">セブンスの荷物</span>」</strong>から1個。物語のクリア後（遺跡地下でアロマと戦った後、という情報もあります）。</li>
+  <li><strong>「真のバトルGP」の優勝賞品</strong>で10個。クリア後です。</li>
+  <li><strong>モンスターが落とす</strong>：<span class="m">ブオーン</span>（64回に1回）、<span class="m">ワニバーン</span>・<span class="m">ローズダンス</span>・<span class="m">じごくのマドンナ</span>など（128回に1回）。<span class="m">ワニバーン</span>などは魔界にいるのでクリア後です。特技「<span class="m">ぬすっと斬り</span>」で盗むこともできます。</li>
+  <li><span class="m">ピピッ島</span>の店で売っているという情報もあります。ただし値段が資料ごとに違い（2万〜10万G）、Wi-Fiが要るという話もあります。ゴリラwikiの店の一覧には載っていないので、当てにしないでください。</li>
+</ul>
+
+<div class="box">
+  <h3>肉が無いときのスカウトのコツ</h3>
+  <ul>
+    <li>相手のHPを減らすほど、成功しやすくなります。</li>
+    <li>成功率は「攻撃の強さ」で決まるので、<strong><span class="m">バイキルト</span>をかける・テンションを上げる・相手にルカニをかける</strong>と上がります。相手にスカラがかかると下がります。</li>
+    <li>失敗して相手が「いかり」になったら、その戦闘ではもうスカウトできません。逃げてやり直します。</li>
+    <li><span class="m">メタルスライム</span>は「<span class="m">メタルボディ</span>」でダメージが通りにくいので、成功率が上がりにくい相手です。テンションと<span class="m">バイキルト</span>を重ねてから挑みます。</li>
+  </ul>
+</div>
+
+<h3 class="sub">スカウトが楽になる仲間（すぐ手に入る）</h3>
+<ul class="scout">
+  <li><input type="checkbox" id="s12" aria-label="プークプック"><div><span class="who"><span class="m">プークプック</span>（特性「<span class="m">スカウト％アップ</span>」）</span><span class="where">スカウト。平原 エリア6（昼夜）、エリア1（昼）。配合表の手順12でも使います</span></div></li>
+  <li><input type="checkbox" id="s13" aria-label="ブラウニー"><div><span class="who"><span class="m">ブラウニー</span>（特性「<span class="m">テンションアップ</span>」「<span class="m">スカウト％アップ</span>」）</span><span class="where">配合1回：<span class="m">カバシラー</span> × <span class="m">おおきづち</span> → <span class="m">ブラウニー</span>（候補：<span class="m">ブラウニー</span> ／ <span class="m">ポンポコだぬき</span> ／ <span class="m">はなカワセミ</span> ／ <span class="m">リザードキッズ</span>）</span></div></li>
+  <li><input type="checkbox" id="s14" aria-label="スライムつむり"><div><span class="who"><span class="m">スライムつむり</span>（特性「<span class="m">スカウト％アップ</span>」）</span><span class="where">配合1回：<span class="m">おにこぞう</span> × <span class="m">スライムファング</span> → <span class="m">スライムつむり</span>（候補：<span class="m">スライムつむり</span> ／ <span class="m">メラゴースト</span> ／ <span class="m">イエティ</span>）</span></div></li>
+  <li><input type="checkbox" id="s15" aria-label="テンションアップのモンスター"><div><span class="who"><span class="m">アルミラージ</span>・<span class="m">おおきづち</span>・<span class="m">いたずらもぐら</span>（特性「<span class="m">テンションアップ</span>」）</span><span class="where">スカウト。<span class="m">アルミラージ</span>は雪山 エリア2・5・6、<span class="m">おおきづち</span>は雪山 エリア2（昼）、<span class="m">いたずらもぐら</span>は平原 エリア2・3（昼夜）</span></div></li>
+</ul>
+
 <h2>出典</h2>
 <ol class="sources">
   <li>位階・配合例・4体配合・配合の決まり・生息地：<a href="https://dq-gh.com/dqmj2/">dq-gh.com ジョーカー2</a>（all-monster-p / s-composition1-p / s-composition3-p / composition-rule / map3〜5）</li>
@@ -455,6 +484,7 @@ footer a { color: var(--color-muted); }
   <li>ウイングタイガーの巣は雪山の後：<a href="https://dswiipspwikips3.jp/dqm2/">ドラクエジョーカー2攻略</a>・<a href="https://dqwiki.com/dqmj2/">ジョーカー2攻略Wiki</a></li>
   <li>メタルエリアの時間・クリア前の中身：<a href="https://wikiwiki.jp/dqdic3rd/">ドラゴンクエスト大辞典を作ろうぜ！！第三版</a></li>
   <li>スキルの受けつぎ（3つまで・スキルポイントは半分）：<a href="http://capch.net/dqmj2/about/skill.html">ドラクエモンスターズジョーカー2プロ 攻略 広場</a>／回復のコツの効き目：<a href="http://capch.net/dqmj2/capture/tokugi-he.html">同 回復系特技</a></li>
+  <li>しもふりにくの効果・入手：<a href="https://wikiwiki.jp/dqdic3rd/%E3%80%90%E3%81%97%E3%82%82%E3%81%B5%E3%82%8A%E3%81%AB%E3%81%8F%E3%80%91">ドラゴンクエスト大辞典を作ろうぜ！！第三版</a>・<a href="https://dic.pixiv.net/a/%E3%81%97%E3%82%82%E3%81%B5%E3%82%8A%E3%81%AB%E3%81%8F">ピクシブ百科事典</a>・<a href="https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1169005356">Yahoo!知恵袋</a>／店の一覧：<a href="https://dqmj2p.gorillawiki.jp/entry/1532">ゴリラwiki ピピッ島アイテムショップ</a>／スカウトのコツ：<a href="https://dq-gh.com/dqmj2/basic-knowledge.html">dq-gh.com 基礎知識</a></li>
   <li>配合の条件（レベル10以上・♂♀）：<a href="https://game-cap.com/dqmj2/etc/008.php">game-cap.com 配合の基本</a></li>
   <li>雪山の進み方（ブオーンJr.の前にエリア1〜11）：<a href="https://kouryakutsushin.com/dqmj2/chart4.htm">攻略通信 雪山</a></li>
 </ol>
