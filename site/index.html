@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配合表：バルザックとベル（ブオーンJr.まで・プロ版）</title>
+<style>
+/* Hallmark · macrostructure: Narrative Workflow · tone: utilitarian · anchor hue: 155 (pine green)
+ * nav: none (1ページの手順書) · footer: Ft2 inline single line · enrichment: none (typography only)
+ * Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4
+ */
+:root {
+  --color-paper:   oklch(97.5% 0.006 235);
+  --color-surface: oklch(99.4% 0.003 235);
+  --color-ink:     oklch(24% 0.025 255);
+  --color-ink-2:   oklch(40% 0.02 255);
+  --color-muted:   oklch(52% 0.015 255);
+  --color-rule:    oklch(89% 0.01 245);
+  --color-accent:  oklch(47% 0.11 155);
+  --color-accent-soft: oklch(94% 0.03 155);
+  --color-warn:    oklch(50% 0.13 60);
+  --color-focus:   oklch(47% 0.11 155);
+
+  --font-ui:  "BIZ UDPGothic", "BIZ UDPゴシック", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-num: "BIZ UDGothic", "BIZ UDゴシック", "Consolas", monospace;
+
+  --text-xs: .8125rem; --text-sm: .9375rem; --text-base: 1rem; --text-lg: 1.1875rem;
+  --text-xl: 1.5rem; --text-2xl: 2rem; --text-num: 2.25rem;
+
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px;
+  --radius: 6px;
+  --measure: 46rem;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur: 140ms;
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0; background: var(--color-paper); color: var(--color-ink);
+  font-family: var(--font-ui); font-size: var(--text-base); line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: var(--measure); margin: 0 0 0 clamp(16px, 7vw, 120px); padding: var(--space-2xl) var(--space-md) var(--space-3xl); }
+h1, h2, h3 { font-style: normal; line-height: 1.35; word-break: auto-phrase; overflow-wrap: anywhere; min-width: 0; }
+h1 { font-size: var(--text-2xl); font-weight: 700; margin: 0 0 var(--space-md); letter-spacing: -.01em; }
+h2 { font-size: var(--text-xl); font-weight: 700; margin: var(--space-3xl) 0 var(--space-md); padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
+h3 { font-size: var(--text-lg); font-weight: 700; margin: 0 0 var(--space-xs); }
+p { margin: 0 0 var(--space-md); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.lead { font-size: var(--text-lg); color: var(--color-ink-2); }
+.muted { color: var(--color-muted); font-size: var(--text-sm); }
+.m { white-space: nowrap; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+strong.pick { color: var(--color-accent); text-decoration: underline 2px; text-underline-offset: 4px; }
+
+/* 一番上：目的の2体 */
+.goal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); margin: var(--space-xl) 0 var(--space-md); }
+.goal div { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
+.goal b { display: block; font-size: var(--text-xl); }
+.goal span { color: var(--color-ink-2); font-size: var(--text-sm); }
+
+/* 集めるもの */
+.scout { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.scout li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); }
+.scout .who { font-weight: 700; }
+.scout .where { color: var(--color-ink-2); font-size: var(--text-sm); display: block; }
+input[type=checkbox] { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--color-accent); cursor: pointer; }
+
+/* 手順 */
+.steps { list-style: none; margin: var(--space-lg) 0 0; padding: 0; counter-reset: none; }
+.step { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
+.step .n { font-family: var(--font-num); font-size: var(--text-num); line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.step.done .n { color: var(--color-accent); }
+.step.done h3 { text-decoration: line-through 1px; text-decoration-color: var(--color-muted); }
+.formula { font-size: var(--text-lg); margin: 0 0 var(--space-xs); }
+.formula .x { color: var(--color-muted); padding: 0 .3em; }
+.cand { font-size: var(--text-sm); color: var(--color-ink-2); margin: 0 0 var(--space-xs); }
+.step .note { font-size: var(--text-sm); margin: 0 0 var(--space-xs); }
+.step label { font-size: var(--text-sm); color: var(--color-muted); display: inline-flex; gap: var(--space-xs); align-items: center; cursor: pointer; }
+.step label input { margin: 0; }
+
+.box { border: 1px solid var(--color-rule); background: var(--color-surface); border-radius: var(--radius); padding: var(--space-md) var(--space-lg); margin: var(--space-lg) 0; }
+.box.warn { border-color: var(--color-warn); }
+.box h3 { margin-bottom: var(--space-xs); }
+.box ul, .plain { margin: 0; padding-left: 1.2em; }
+.box li, .plain li { margin: 0 0 var(--space-2xs); }
+
+.answer { font-size: var(--text-xl); font-weight: 700; margin: var(--space-md) 0; }
+.answer em { font-style: normal; color: var(--color-accent); }
+
+.tree { font-family: var(--font-num); font-size: var(--text-sm); background: var(--color-surface); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); padding: var(--space-md) 0; white-space: pre; overflow-x: auto; line-height: 1.7; }
+
+footer { margin-top: var(--space-3xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-xs); }
+footer a { color: var(--color-muted); }
+.sources { font-size: var(--text-xs); color: var(--color-muted); padding-left: 1.2em; }
+
+@media (max-width: 560px) {
+  main { margin: 0; padding-top: var(--space-xl); }
+  .goal { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .step { grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-sm); }
+  .step .n { font-size: var(--text-xl); }
+  h1 { font-size: var(--text-xl); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1><span class="m">バルザック</span>と回復役を、<wbr>ブオーンJr.の前に作る</h1>
+<p class="lead">ジョーカー2 <strong>プロフェッショナル</strong>。密林・平原・雪山（エリア1〜11）の<strong>F〜Cランクだけ</strong>から、配合12回でそろう道筋です。</p>
+
+<div class="goal">
+  <div><b><span class="m">バルザック</span></b><span>Sランク・魔獣系。配合8回（手順1〜8）</span></div>
+  <div><b>ベル</b><span>Aランク・物質系の回復役。配合4回（手順9〜12）</span></div>
+</div>
+
+<div class="box warn">
+  <h3>配合の決まり（毎回これを守る）</h3>
+  <ul>
+    <li>親は<strong>2体ともレベル10以上</strong>。</li>
+    <li>親は<strong>♂と♀を1体ずつ</strong>（♂♀両方のしるしのモンスターは、どちらの相手にもなれる）。</li>
+    <li>配合で生まれる子の性別は選べない。なので<strong>子が生まれてから性別を見て、相手は逆の性別をスカウトする</strong>のが確実。</li>
+  </ul>
+</div>
+
+<h2>集めるもの（スカウト14体）</h2>
+<p class="muted">エリア番号は dq-gh.com の地図の番号です。チェックはこのパソコンのブラウザに残ります。</p>
+<ul class="scout" id="scout">
+  <li><input type="checkbox" id="s1" aria-label="アルゴリザード4体"><div><span class="who"><span class="m">アルゴリザード</span> ×4（♂2・♀2）</span><span class="where">雪山 エリア9（夜）・エリア11（昼）。エリア12にも昼夜いる（ブオーンJr.の前に行けるかは未確認）</span></div></li>
+  <li><input type="checkbox" id="s2" aria-label="リザードキッズ1体"><div><span class="who"><span class="m">リザードキッズ</span> ×1</span><span class="where">雪山 エリア9〜11（昼夜）</span></div></li>
+  <li><input type="checkbox" id="s3" aria-label="アルミラージ1体"><div><span class="who"><span class="m">アルミラージ</span> ×1</span><span class="where">雪山 エリア2・5・6（昼夜）、エリア7（夜）</span></div></li>
+  <li><input type="checkbox" id="s4" aria-label="メラゴースト2体"><div><span class="who"><span class="m">メラゴースト</span> ×2</span><span class="where">平原 エリア8（昼夜）、エリア1・4・6（夜）</span></div></li>
+  <li><input type="checkbox" id="s5" aria-label="おにこぞう2体"><div><span class="who"><span class="m">おにこぞう</span> ×2</span><span class="where">平原 エリア1・2・4・5（夜）、エリア5は雨の日の昼も</span></div></li>
+  <li><input type="checkbox" id="s7" aria-label="ガマキャノン1体"><div><span class="who"><span class="m">ガマキャノン</span> ×1（Cランク）</span><span class="where">密林 エリア7（夜）</span></div></li>
+  <li><input type="checkbox" id="s8" aria-label="カバシラー1体"><div><span class="who"><span class="m">カバシラー</span> ×1</span><span class="where">密林 エリア9・11（夜）</span></div></li>
+  <li><input type="checkbox" id="s9" aria-label="どろにんぎょう1体"><div><span class="who"><span class="m">どろにんぎょう</span> ×1</span><span class="where">密林 エリア7（昼夜。雨の日は昼）</span></div></li>
+  <li><input type="checkbox" id="s10" aria-label="プークプック1体"><div><span class="who"><span class="m">プークプック</span> ×1</span><span class="where">平原 エリア6（昼夜）、エリア1（昼）</span></div></li>
+</ul>
+<p class="muted"><span class="m">メラゴースト</span>・<span class="m">おにこぞう</span>・<span class="m">どろにんぎょう</span>・<span class="m">プークプック</span>は、手順の中で相手の性別が決まってからスカウトすると楽です。</p>
+
+<h2><span class="m">バルザック</span>の手順</h2>
+<p>前半（1〜4）で<span class="m">ギガンテス</span>、後半（5〜7）で<span class="m">アルゴングレート</span>を作り、8で合わせます。前半と後半はどちらからでも進められます。</p>
+
+<ol class="steps">
+  <li class="step" id="st1"><span class="n">1</span><div>
+    <h3><span class="m">ギャオース</span>を作る</h3>
+    <p class="formula"><span class="m">リザードキッズ</span><span class="x">×</span><span class="m">アルミラージ</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ギャオース</span></strong> ／ <span class="m">デンデン竜</span> ／ <span class="m">せみもぐら</span> ／ <span class="m">いたずらもぐら</span></p>
+    <label><input type="checkbox" data-step="st1"> できた</label>
+  </div></li>
+
+  <li class="step" id="st2"><span class="n">2</span><div>
+    <h3><span class="m">ヘルダイバー</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">ギャオース</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ヘルダイバー</span></strong> ／ <span class="m">ダースドラゴン</span> ／ <span class="m">ぼうれいけんし</span> ／ スライム</p>
+    <p class="note">「<span class="m">ギャオース</span>＋ゾンビ系」の特殊配合。<span class="m">メラゴースト</span>はゾンビ系なので当てはまります。</p>
+    <label><input type="checkbox" data-step="st2"> できた</label>
+  </div></li>
+
+  <li class="step" id="st3"><span class="n">3</span><div>
+    <h3><span class="m">パオーム</span>を作る</h3>
+    <p class="formula"><span class="m">おにこぞう</span><span class="x">×</span><span class="m">ヘルダイバー</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">パオーム</span></strong> ／ <span class="m">ギガントヒルズ</span> ／ <span class="m">おばけキャンドル</span></p>
+    <p class="note">ここで出る<span class="m">ギガントヒルズ</span>も、<span class="m">バルザック</span>の相手になれます（下の「困ったとき」）。</p>
+    <label><input type="checkbox" data-step="st3"> できた</label>
+  </div></li>
+
+  <li class="step" id="st4"><span class="n">4</span><div>
+    <h3><span class="m">ギガンテス</span>を作る</h3>
+    <p class="formula"><span class="m">おにこぞう</span><span class="x">×</span><span class="m">パオーム</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ギガンテス</span></strong> ／ <span class="m">ももんじゃ</span></p>
+    <label><input type="checkbox" data-step="st4"> できた</label>
+  </div></li>
+
+  <li class="step" id="st5"><span class="n">5</span><div>
+    <h3><span class="m">デンデン竜</span>を作る（1体目）</h3>
+    <p class="formula"><span class="m">アルゴリザード</span> ♂<span class="x">×</span><span class="m">アルゴリザード</span> ♀</p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">デンデン竜</span></strong>（1体だけ）</p>
+    <p class="note">雪山にいる野生の<span class="m">デンデン竜</span>では代わりになりません。<strong><span class="m">アルゴリザード</span>から生まれたもの</strong>が必要です。</p>
+    <label><input type="checkbox" data-step="st5"> できた</label>
+  </div></li>
+
+  <li class="step" id="st6"><span class="n">6</span><div>
+    <h3><span class="m">デンデン竜</span>を作る（2体目）</h3>
+    <p class="formula"><span class="m">アルゴリザード</span> ♂<span class="x">×</span><span class="m">アルゴリザード</span> ♀</p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">デンデン竜</span></strong></p>
+    <p class="note">5と6の<span class="m">デンデン竜</span>は、<strong>性別が逆</strong>でないと7に進めません。同じになったら、<span class="m">アルゴリザード</span>をもう1組捕まえて作り直します。</p>
+    <label><input type="checkbox" data-step="st6"> できた</label>
+  </div></li>
+
+  <li class="step" id="st7"><span class="n">7</span><div>
+    <h3><span class="m">アルゴングレート</span>を作る（4体配合）</h3>
+    <p class="formula"><span class="m">デンデン竜</span><span class="x">×</span><span class="m">デンデン竜</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">アルゴングレート</span></strong> ／ <span class="m">リザードフライ</span></p>
+    <p class="note">祖父母が<span class="m">アルゴリザード</span>4体なので「<span class="m">アルゴリザード</span>×4」の4体配合になります。</p>
+    <label><input type="checkbox" data-step="st7"> できた</label>
+  </div></li>
+
+  <li class="step" id="st8"><span class="n">8</span><div>
+    <h3><span class="m">バルザック</span>を作る</h3>
+    <p class="formula"><span class="m">ギガンテス</span><span class="x">×</span><span class="m">アルゴングレート</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">バルザック</span></strong> ／ <span class="m">バッファロン</span> ／ <span class="m">アンドレアル</span> ／ <span class="m">ようがん魔人</span></p>
+    <label><input type="checkbox" data-step="st8"> できた</label>
+  </div></li>
+</ol>
+
+<div class="box">
+  <h3>困ったとき</h3>
+  <ul>
+    <li><strong><span class="m">ギガンテス</span>と<span class="m">アルゴングレート</span>が同じ性別になった</strong>：手順3で出る<span class="m">ギガントヒルズ</span>でも、<span class="m">バルザック</span>になれます（<span class="m">ギガンテス</span>×<span class="m">ギガントヒルズ</span>）。手順1〜3をもう一度やり、3で<span class="m">ギガントヒルズ</span>を選びます。</li>
+    <li><strong>手順1〜4を省きたい</strong>：<span class="m">ギガンテス</span>は雪山のエリア4・8（昼）に野生でいます。Aランクで捕まえにくいので表には入れていませんが、捕まえられれば配合4回分を省けます。</li>
+  </ul>
+</div>
+
+<h2>回復役の手順（ベル）</h2>
+<p>ベルはAランク・物質系。スキル「HP回復」で<strong><span class="m">ホイミ</span> → <span class="m">スカラ</span> → <span class="m">ベホイミ</span> → <span class="m">ザオラル（生き返らせる）</span> → <span class="m">リホイミ</span> → <span class="m">ベホイマ</span> → <span class="m">ザオリク</span></strong>と覚えます。特性は<strong>「回復のコツ」</strong>（回復量が増える）と<strong>「自動MP回復」</strong>（MPが毎ターン戻る）で、回復役にぴったりです。配合のときは、スキル「HP回復」を残してください。</p>
+<p class="muted">味方全員を一度に回す技（ベホマラー）は覚えません。全員回復がほしいときは、下の<span class="m">ゴールデンゴーレム</span>を見てください。</p>
+
+<ol class="steps">
+  <li class="step" id="st9"><span class="n">9</span><div>
+    <h3><span class="m">キラーエイプ</span>を作る</h3>
+    <p class="formula"><span class="m">カバシラー</span><span class="x">×</span><span class="m">ガマキャノン</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">キラーエイプ</span></strong> ／ <span class="m">タイガーランス</span> ／ <span class="m">リザードキッズ</span></p>
+    <label><input type="checkbox" data-step="st9"> できた</label>
+  </div></li>
+
+  <li class="step" id="st10"><span class="n">10</span><div>
+    <h3><span class="m">コングヘッド</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">キラーエイプ</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">コングヘッド</span></strong> ／ <span class="m">グランドシャーク</span> ／ <span class="m">くさった死体</span> ／ ドラキー</p>
+    <label><input type="checkbox" data-step="st10"> できた</label>
+  </div></li>
+
+  <li class="step" id="st11"><span class="n">11</span><div>
+    <h3>ボルを作る</h3>
+    <p class="formula"><span class="m">どろにんぎょう</span><span class="x">×</span><span class="m">コングヘッド</span></p>
+    <p class="cand">出てくる候補：<strong class="pick">ボル</strong> ／ <span class="m">おおがらす</span> ／ <span class="m">プークプック</span></p>
+    <label><input type="checkbox" data-step="st11"> できた</label>
+  </div></li>
+
+  <li class="step" id="st12"><span class="n">12</span><div>
+    <h3>ベルを作る</h3>
+    <p class="formula"><span class="m">プークプック</span><span class="x">×</span>ボル</p>
+    <p class="cand">出てくる候補：<strong class="pick">ベル</strong> ／ <span class="m">ギリメカラ</span> ／ <span class="m">パオーム</span> ／ <span class="m">ぐんたいアリ</span></p>
+    <p class="note">「ボル＋魔獣系」の特殊配合。<span class="m">プークプック</span>は魔獣系なので当てはまります。</p>
+    <label><input type="checkbox" data-step="st12"> できた</label>
+  </div></li>
+</ol>
+
+<div class="box">
+  <h3>全員回復がほしいなら：<span class="m">ゴールデンゴーレム</span>（Aランク・配合11回）</h3>
+  <p>スキル「神聖」で、<strong>ベホマラー（味方全員を回復）を早めに</strong>覚え、リザオラル・ベホマズンまで覚えます。特性に「メタルハンター」もあります。ただし配合が11回と多く、ブオーンJr.までに作るのは大変です。</p>
+  <ul>
+    <li><span class="m">どろにんぎょう</span> × <span class="m">ダークホーン</span> → <strong class="pick"><span class="m">ひょうが魔人</span></strong>（2体作る）</li>
+    <li><span class="m">おおめだま</span> × <span class="m">ガマキャノン</span> → <strong class="pick"><span class="m">ウィングデビル</span></strong></li>
+    <li><span class="m">おにこぞう</span> × <span class="m">ウィングデビル</span> → <strong class="pick"><span class="m">オクトセントリー</span></strong></li>
+    <li><span class="m">どろにんぎょう</span> × <span class="m">オクトセントリー</span> → <strong class="pick"><span class="m">ようがん魔人</span></strong>（上の3段をくり返して2体作る）</li>
+    <li><span class="m">ようがん魔人</span> × <span class="m">ひょうが魔人</span> → 子（<span class="m">デビルアーマー</span>か<span class="m">プロトキラー</span>。どちらでもよい）を2体作る</li>
+    <li>その子どうしを配合 → <strong class="pick"><span class="m">ゴールデンゴーレム</span></strong>（4体配合「<span class="m">ようがん魔人</span>×2＋<span class="m">ひょうが魔人</span>×2」）</li>
+  </ul>
+  <p class="muted"><span class="m">ダークホーン</span>は雪山（エリア4は昼夜、エリア10・11は夜）、<span class="m">おおめだま</span>は密林（エリア10は昼夜など）にいます。</p>
+</div>
+
+<h2>全体の形</h2>
+<div class="tree" role="img" aria-label="配合の木">バルザック
+├ ギガンテス ← おにこぞう × パオーム
+│   └ パオーム ← おにこぞう × ヘルダイバー
+│       └ ヘルダイバー ← メラゴースト × ギャオース
+│           └ ギャオース ← リザードキッズ × アルミラージ
+└ アルゴングレート ← デンデン竜 × デンデン竜（4体配合）
+    ├ デンデン竜 ← アルゴリザード × アルゴリザード
+    └ デンデン竜 ← アルゴリザード × アルゴリザード
+
+ベル ← プークプック × ボル
+    └ ボル ← どろにんぎょう × コングヘッド
+        └ コングヘッド ← メラゴースト × キラーエイプ
+            └ キラーエイプ ← カバシラー × ガマキャノン</div>
+
+<h2>メタルチケットは、それまでに手に入る？</h2>
+<p class="answer">答え：<em>運しだいで手に入る</em>。確実な入手はブオーンJr.の後です。</p>
+<ul class="plain">
+  <li><strong>ブオーンJr.の前に取れる道は1つだけ</strong>：雪山の<strong>スライムファング</strong>が落とすことがあります（エリア2・4・5は夜、エリア3は昼。洞窟のあたり）。落とす確率はどのサイトにも載っていません。</li>
+  <li>平原「ウイングタイガーの巣」の赤い宝箱（プロ版はメタルチケット）は、<strong>雪山を攻略した後</strong>に入れます。</li>
+  <li>青い宝箱から出るメタルチケットも<strong>雪山の後</strong>です。</li>
+  <li>飛行船で1枚1万Gで買えるのは<strong>クリア後</strong>です。</li>
+  <li>手に入れば<strong>クリア前でも使えます</strong>。プロ版はその場でメタルエリアへ飛びます。時間は10分で、出てくるのはメタルスライム（まれに、はぐれメタル）です。</li>
+</ul>
+<div class="box">
+  <h3>チケットが無くてもレベル上げはできる</h3>
+  <p>雪山の<strong>メタルスライム</strong>が、エリア3・7・11（昼夜）に野生でいます。配合に必要なレベル10まで上げるのに使えます。</p>
+</div>
+
+<h2>出典</h2>
+<ol class="sources">
+  <li>位階・配合例・4体配合・配合の決まり・生息地：<a href="https://dq-gh.com/dqmj2/">dq-gh.com ジョーカー2</a>（all-monster-p / s-composition1-p / s-composition3-p / composition-rule / map3〜5）</li>
+  <li>メタルチケットを落とすモンスター：<a href="https://dqmj2p.gorillawiki.jp/entry/862">DQMJ2P攻略wiki（ゴリラwiki）</a></li>
+  <li>ウイングタイガーの巣は雪山の後：<a href="https://dswiipspwikips3.jp/dqm2/">ドラクエジョーカー2攻略</a>・<a href="https://dqwiki.com/dqmj2/">ジョーカー2攻略Wiki</a></li>
+  <li>メタルエリアの時間・クリア前の中身：<a href="https://wikiwiki.jp/dqdic3rd/">ドラゴンクエスト大辞典を作ろうぜ！！第三版</a></li>
+  <li>配合の条件（レベル10以上・♂♀）：<a href="https://game-cap.com/dqmj2/etc/008.php">game-cap.com 配合の基本</a></li>
+  <li>雪山の進み方（ブオーンJr.の前にエリア1〜11）：<a href="https://kouryakutsushin.com/dqmj2/chart4.htm">攻略通信 雪山</a></li>
+</ol>
+
+<footer>2026-12-09 作成（プロフェッショナル版のデータ）。道筋は上のデータを使って計算しました。ゲームの中で候補が違ったら、それが正しいので教えてください。</footer>
+</main>
+<script>
+(() => {
+  const KEY = 'dqmj2p-balzac-bell-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  const boxes = document.querySelectorAll('input[type=checkbox]');
+  const paint = (b) => {
+    const st = b.dataset.step && document.getElementById(b.dataset.step);
+    if (st) st.classList.toggle('done', b.checked);
+  };
+  boxes.forEach((b, i) => {
+    const id = b.id || b.dataset.step || ('cb' + i);
+    b.checked = !!saved[id];
+    paint(b);
+    b.addEventListener('change', () => {
+      saved[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      paint(b);
+    });
+  });
+})();
+</script>
+</body>
+</html>
