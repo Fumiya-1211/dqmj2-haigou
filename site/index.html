@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>配合表：バルザックとベル（ブオーンJr.まで・プロ版）</title>
+<title>配合表：バルザック・ベル・メタルキング（ブオーンJr.まで・プロ版）</title>
 <style>
 /* Hallmark · macrostructure: Narrative Workflow · tone: utilitarian · anchor hue: 155 (pine green)
  * nav: none (1ページの手順書) · footer: Ft2 inline single line · enrichment: none (typography only)
@@ -57,7 +57,7 @@ a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid
 strong.pick { color: var(--color-accent); text-decoration: underline 2px; text-underline-offset: 4px; }
 
 /* 一番上：目的の2体 */
-.goal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); margin: var(--space-xl) 0 var(--space-md); }
+.goal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-xl) 0 var(--space-md); }
 .goal div { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
 .goal b { display: block; font-size: var(--text-xl); }
 .goal div > span { color: var(--color-ink-2); font-size: var(--text-sm); }
@@ -86,7 +86,23 @@ input[type=checkbox] { width: 20px; height: 20px; margin: 4px 0 0; accent-color:
 .box.warn { border-color: var(--color-warn); }
 .box h3 { margin-bottom: var(--space-xs); }
 .box ul, .plain { margin: 0; padding-left: 1.2em; }
+.box .plain { margin: 0 0 var(--space-md); }
 .box li, .plain li { margin: 0 0 var(--space-2xs); }
+
+/* 回復役の候補 */
+.cands { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.cands > li { padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
+.cands .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-sm); margin: 0 0 var(--space-xs); }
+.cands .name b { font-size: var(--text-lg); }
+.cands .name > span { color: var(--color-ink-2); font-size: var(--text-sm); }
+.cands .name .best { color: var(--color-accent); font-weight: 700; }
+.cands dl { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--space-2xs) var(--space-sm); margin: 0; font-size: var(--text-sm); }
+.cands dt { color: var(--color-muted); }
+.cands dd { margin: 0; }
+details { margin: var(--space-xs) 0 0; }
+summary { cursor: pointer; color: var(--color-accent); font-size: var(--text-sm); }
+details ol, details ul { margin: var(--space-xs) 0 0; padding-left: 1.4em; font-size: var(--text-sm); }
+details li { margin: 0 0 var(--space-2xs); }
 
 .answer { font-size: var(--text-xl); font-weight: 700; margin: var(--space-md) 0; }
 .answer em { font-style: normal; color: var(--color-accent); }
@@ -100,6 +116,8 @@ footer a { color: var(--color-muted); }
 @media (max-width: 560px) {
   main { margin: 0; padding-top: var(--space-xl); }
   .goal { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .cands dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cands dd { margin: 0 0 var(--space-xs); }
   .step { grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-sm); }
   .step .n { font-size: var(--text-xl); }
   h1 { font-size: var(--text-xl); }
@@ -110,12 +128,13 @@ footer a { color: var(--color-muted); }
 <body>
 <main>
 
-<h1><span class="m">バルザック</span>と回復役を、<wbr>ブオーンJr.の前に作る</h1>
-<p class="lead">ジョーカー2 <strong>プロフェッショナル</strong>。密林・平原・雪山（エリア1〜11）の<strong>F〜Cランクだけ</strong>から、配合12回でそろう道筋です。</p>
+<h1><span class="m">バルザック</span>・回復役・<wbr><span class="m">メタルキング</span>を、<wbr>ブオーンJr.の前に作る</h1>
+<p class="lead">ジョーカー2 <strong>プロフェッショナル</strong>。密林・平原・雪山（エリア1〜11）の<strong>F〜Cランクだけ</strong>から、配合12回で<span class="m">バルザック</span>と回復役がそろう道筋です。<span class="m">メタルキング</span>は別に7回です。</p>
 
 <div class="goal">
   <div><b><span class="m">バルザック</span></b><span>Sランク・魔獣系。配合8回（手順1〜8）</span></div>
-  <div><b>ベル</b><span>Aランク・物質系の回復役。配合4回（手順9〜12）</span></div>
+  <div><b><span class="m">ベル</span></b><span>Aランク・物質系の回復役。配合4回（手順9〜12）</span></div>
+  <div><b><span class="m">メタルキング</span></b><span>Aランク・スライム系。配合7回（手順13〜15）</span></div>
 </div>
 
 <div class="box warn">
@@ -128,7 +147,7 @@ footer a { color: var(--color-muted); }
 </div>
 
 <h2>集めるもの（スカウト14体）</h2>
-<p class="muted">エリア番号は dq-gh.com の地図の番号です。チェックはこのパソコンのブラウザに残ります。</p>
+<p class="muted">エリア番号は dq-gh.com の地図の番号です。チェックはこの端末（パソコン・スマホそれぞれ）のブラウザに残ります。</p>
 <ul class="scout" id="scout">
   <li><input type="checkbox" id="s1" aria-label="アルゴリザード4体"><div><span class="who"><span class="m">アルゴリザード</span> ×4（♂2・♀2）</span><span class="where">雪山 エリア9（夜）・エリア11（昼）。エリア12にも昼夜いる（ブオーンJr.の前に行けるかは未確認）</span></div></li>
   <li><input type="checkbox" id="s2" aria-label="リザードキッズ1体"><div><span class="who"><span class="m">リザードキッズ</span> ×1</span><span class="where">雪山 エリア9〜11（昼夜）</span></div></li>
@@ -216,9 +235,9 @@ footer a { color: var(--color-muted); }
   </ul>
 </div>
 
-<h2>回復役の手順（ベル）</h2>
-<p>ベルはAランク・物質系。スキル「HP回復」で<strong><span class="m">ホイミ</span> → <span class="m">スカラ</span> → <span class="m">ベホイミ</span> → <span class="m">ザオラル（生き返らせる）</span> → <span class="m">リホイミ</span> → <span class="m">ベホイマ</span> → <span class="m">ザオリク</span></strong>と覚えます。特性は<strong>「回復のコツ」</strong>（回復量が増える）と<strong>「自動MP回復」</strong>（MPが毎ターン戻る）で、回復役にぴったりです。配合のときは、スキル「HP回復」を残してください。</p>
-<p class="muted">味方全員を一度に回す技（ベホマラー）は覚えません。全員回復がほしいときは、下の<span class="m">ゴールデンゴーレム</span>を見てください。</p>
+<h2>回復役の手順（<span class="m">ベル</span>）</h2>
+<p><span class="m">ベル</span>はAランク・物質系。スキル「HP回復」で<strong><span class="m">ホイミ</span> → <span class="m">スカラ</span> → <span class="m">ベホイミ</span> → <span class="m">ザオラル（生き返らせる）</span> → <span class="m">リホイミ</span> → <span class="m">ベホイマ</span> → <span class="m">ザオリク</span></strong>と覚えます。特性は<strong>「<span class="m">回復のコツ</span>」</strong>（回復量が増える）と<strong>「<span class="m">自動MP回復</span>」</strong>（MPが毎ターン戻る）で、回復役にぴったりです。配合のときは、スキル「HP回復」を残してください。</p>
+<p class="muted">味方全員を一度に回す技（<span class="m">ベホマラー</span>）は覚えません。全員回復がほしいときは、下の<span class="m">ゴールデンゴーレム</span>を見てください。</p>
 
 <ol class="steps">
   <li class="step" id="st9"><span class="n">9</span><div>
@@ -236,33 +255,157 @@ footer a { color: var(--color-muted); }
   </div></li>
 
   <li class="step" id="st11"><span class="n">11</span><div>
-    <h3>ボルを作る</h3>
+    <h3><span class="m">ボル</span>を作る</h3>
     <p class="formula"><span class="m">どろにんぎょう</span><span class="x">×</span><span class="m">コングヘッド</span></p>
-    <p class="cand">出てくる候補：<strong class="pick">ボル</strong> ／ <span class="m">おおがらす</span> ／ <span class="m">プークプック</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ボル</span></strong> ／ <span class="m">おおがらす</span> ／ <span class="m">プークプック</span></p>
     <label><input type="checkbox" data-step="st11"> できた</label>
   </div></li>
 
   <li class="step" id="st12"><span class="n">12</span><div>
-    <h3>ベルを作る</h3>
-    <p class="formula"><span class="m">プークプック</span><span class="x">×</span>ボル</p>
-    <p class="cand">出てくる候補：<strong class="pick">ベル</strong> ／ <span class="m">ギリメカラ</span> ／ <span class="m">パオーム</span> ／ <span class="m">ぐんたいアリ</span></p>
-    <p class="note">「ボル＋魔獣系」の特殊配合。<span class="m">プークプック</span>は魔獣系なので当てはまります。</p>
+    <h3><span class="m">ベル</span>を作る</h3>
+    <p class="formula"><span class="m">プークプック</span><span class="x">×</span><span class="m">ボル</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ベル</span></strong> ／ <span class="m">ギリメカラ</span> ／ <span class="m">パオーム</span> ／ <span class="m">ぐんたいアリ</span></p>
+    <p class="note">「<span class="m">ボル</span>＋魔獣系」の特殊配合。<span class="m">プークプック</span>は魔獣系なので当てはまります。</p>
     <label><input type="checkbox" data-step="st12"> できた</label>
   </div></li>
 </ol>
 
 <div class="box">
-  <h3>全員回復がほしいなら：<span class="m">ゴールデンゴーレム</span>（Aランク・配合11回）</h3>
-  <p>スキル「神聖」で、<strong>ベホマラー（味方全員を回復）を早めに</strong>覚え、リザオラル・ベホマズンまで覚えます。特性に「メタルハンター」もあります。ただし配合が11回と多く、ブオーンJr.までに作るのは大変です。</p>
+  <h3><span class="m">ベル</span>を「回復特化」に仕上げる（配合あと3回・おすすめ）</h3>
+  <p>手順12で使う<span class="m">プークプック</span>を、スカウトしたものではなく<strong><span class="m">ヘルコンドル</span>から作ったもの</strong>に替えます。<span class="m">ヘルコンドル</span>のスキル「全体回復」が、<span class="m">プークプック</span> → <span class="m">ベル</span>と受けつがれて、<span class="m">ベル</span>が<strong>味方全員を回復する<span class="m">ベホマラー</span>・<span class="m">ベホマズン</span></strong>も覚えます。</p>
+  <ol class="plain">
+    <li><span class="m">おにこぞう</span> × <span class="m">ワンダーフール</span> → <strong class="pick"><span class="m">よるのていおう</span></strong>（候補：<span class="m">よるのていおう</span> ／ <span class="m">ももんじゃ</span>）</li>
+    <li><span class="m">カバシラー</span> × <span class="m">よるのていおう</span> → <strong class="pick"><span class="m">ヘルコンドル</span></strong>（候補：<span class="m">ヘルコンドル</span> ／ <span class="m">シードッグ</span> ／ <span class="m">リザードキッズ</span> ／ <span class="m">アルミラージ</span>）</li>
+    <li><span class="m">どろにんぎょう</span> × <span class="m">ヘルコンドル</span> → <strong class="pick"><span class="m">プークプック</span></strong>（候補：<span class="m">プークプック</span> ／ <span class="m">パペットこぞう</span> ／ <span class="m">キラーエイプ</span>）。このとき<strong>スキル「全体回復」を受けつぐ</strong>。</li>
+    <li>この<span class="m">プークプック</span> × <span class="m">ボル</span> → <strong class="pick"><span class="m">ベル</span></strong>（手順12と同じ）。<strong>「HP回復」と「全体回復」の両方を残す</strong>。</li>
+  </ol>
+  <p>できあがる<span class="m">ベル</span>：特性「<span class="m">回復のコツ</span>」「<span class="m">自動MP回復</span>」＋スキル「HP回復」（ホイミ〜<span class="m">ザオリク</span>）＋スキル「全体回復」（<span class="m">ベホマラー</span>・<span class="m">ベホマズン</span>）。</p>
+  <p class="muted">追加でスカウト：<span class="m">ワンダーフール</span>1体（雪山 エリア1・4・6・9・10など）、<span class="m">おにこぞう</span>・<span class="m">カバシラー</span>・<span class="m">どろにんぎょう</span>を1体ずつ。スキルは親から選んで受けつげます（1体が持てるスキルは3つまで。スキルポイントは親の半分を引きつぐ）。</p>
+</div>
+
+<h2>ほかの回復役の候補（Aランク以上）</h2>
+<p>回復に効く特性を持つものと、全員回復を覚えるものを、配合回数の少ない順に並べました。手順9〜11で作る<strong><span class="m">ボル</span></strong>から枝分かれするものが多いです。</p>
+<p class="muted">特性のことば：<span class="m">回復のコツ</span>＝回復呪文の効き目が上がる／<span class="m">自動MP回復</span>＝MPが毎ターン戻る／<span class="m">自動HP回復</span>＝自分のHPが毎ターン戻る／<span class="m">いきなりピオラ</span>＝戦いの始めに素早さが上がり、先に動きやすい。</p>
+
+<ul class="cands">
+  <li>
+    <p class="name"><b><span class="m">ベル</span></b><span>A・物質系・配合4回</span><span class="best">推し</span></p>
+    <dl>
+      <dt>回復の特性</dt><dd><span class="m">回復のコツ</span>・<span class="m">自動MP回復</span></dd>
+      <dt>回復の技</dt><dd>スキル「HP回復」：ホイミ・<span class="m">ベホイミ</span>・<span class="m">ザオラル</span>・<span class="m">ベホイマ</span>・<span class="m">ザオリク</span></dd>
+      <dt>作り方</dt><dd>上の手順9〜12。回復特化の形は上の箱。</dd>
+    </dl>
+  </li>
+  <li>
+    <p class="name"><b><span class="m">バル</span></b><span>A・物質系・配合4回</span></p>
+    <dl>
+      <dt>回復の特性</dt><dd><span class="m">回復のコツ</span>・<span class="m">いきなりピオラ</span>・<span class="m">強者のよゆう</span></dd>
+      <dt>回復の技</dt><dd>自分のスキル「MP回復」はマホトラなどで、HPは回復しない。回復させるならスキルを受けつがせる。</dd>
+      <dt>作り方</dt><dd><span class="m">どろにんぎょう</span> × <span class="m">ボル</span> → <strong class="pick"><span class="m">バル</span></strong>（候補：<span class="m">バル</span> ／ <span class="m">ギリメカラ</span> ／ <span class="m">ばくだんベビー</span>）。回復技も持たせるなら、<span class="m">ボル</span> × <span class="m">ベル</span> → <strong class="pick"><span class="m">バル</span></strong>（候補：<span class="m">バル</span> ／ <span class="m">ギリメカラ</span>）で<span class="m">ベル</span>の「HP回復」を受けつぐ（配合8回。親の<span class="m">ベル</span>は配合で消える）。</dd>
+    </dl>
+  </li>
+  <li>
+    <p class="name"><b><span class="m">ブル</span></b><span>A・物質系・配合4回</span></p>
+    <dl>
+      <dt>回復の特性</dt><dd><span class="m">自動HP回復</span>・<span class="m">いきなりピオラ</span></dd>
+      <dt>回復の技</dt><dd>スキル「アッパー」：ホイミ・スカラ・バイキルト・スクルト（回復より補助向き）</dd>
+      <dt>作り方</dt><dd><span class="m">キャタピラー</span> × <span class="m">ボル</span> → <strong class="pick"><span class="m">ブル</span></strong>（候補：<span class="m">ブル</span> ／ <span class="m">ギリメカラ</span> ／ <span class="m">プークプック</span> ／ <span class="m">炎の戦士</span>）。<span class="m">キャタピラー</span>は密林（雨の日の昼にエリア1・4・5・7など）。<span class="m">ヘルコンドル</span> × <span class="m">ボル</span> → <strong class="pick"><span class="m">ブル</span></strong>（候補：<span class="m">ブル</span> ／ <span class="m">ギリメカラ</span> ／ <span class="m">リカント</span> ／ <span class="m">炎の戦士</span>）にすると「全体回復」も持てる（配合6回）。</dd>
+    </dl>
+  </li>
+  <li>
+    <p class="name"><b><span class="m">モヒカント</span></b><span>A・魔獣系・配合5回</span></p>
+    <dl>
+      <dt>回復の特性</dt><dd><span class="m">回復のコツ</span>・会心出やすい・ときどきバイキルト</dd>
+      <dt>回復の技</dt><dd>自分のスキル「<span class="m">ホワイトファイター</span>」は攻撃の技。回復させるならスキルを受けつがせる。</dd>
+      <dt>作り方</dt><dd><span class="m">どろにんぎょう</span> × <span class="m">ボル</span> → <strong class="pick"><span class="m">ギリメカラ</span></strong>、<span class="m">スライムファング</span> × <span class="m">ギリメカラ</span> → <strong class="pick"><span class="m">モヒカント</span></strong>（候補：<span class="m">モヒカント</span> ／ <span class="m">バブルキング</span> ／ <span class="m">メガボーグ</span> ／ <span class="m">じんめんガエル</span>）。<span class="m">スライムファング</span>は雪山（エリア2・4・5は夜、3は昼）。</dd>
+    </dl>
+  </li>
+  <li>
+    <p class="name"><b><span class="m">ゴールデンゴーレム</span></b><span>A・物質系・配合11回</span></p>
+    <dl>
+      <dt>回復の特性</dt><dd>なし（ゴールド増・全ガードブレイク・メタルハンター）</dd>
+      <dt>回復の技</dt><dd>スキル「神聖」：<span class="m">ベホマラー</span>を早く覚え、<span class="m">リザオラル</span>・<span class="m">ベホマズン</span>まで</dd>
+      <dt>作り方</dt><dd>
+        <details>
+          <summary>11回の作り方を開く</summary>
+          <ol>
+            <li><span class="m">どろにんぎょう</span> × <span class="m">ダークホーン</span> → <strong class="pick"><span class="m">ひょうが魔人</span></strong>（2体作る）</li>
+            <li><span class="m">おおめだま</span> × <span class="m">ガマキャノン</span> → <strong class="pick"><span class="m">ウィングデビル</span></strong></li>
+            <li><span class="m">おにこぞう</span> × <span class="m">ウィングデビル</span> → <strong class="pick"><span class="m">オクトセントリー</span></strong></li>
+            <li><span class="m">どろにんぎょう</span> × <span class="m">オクトセントリー</span> → <strong class="pick"><span class="m">ようがん魔人</span></strong>（2〜4をくり返して2体作る）</li>
+            <li><span class="m">ようがん魔人</span> × <span class="m">ひょうが魔人</span> → 子（<span class="m">デビルアーマー</span>か<span class="m">プロトキラー</span>。どちらでもよい）を2体作る</li>
+            <li>その子どうしを配合 → <strong class="pick"><span class="m">ゴールデンゴーレム</span></strong>（4体配合「<span class="m">ようがん魔人</span>×2＋<span class="m">ひょうが魔人</span>×2」）</li>
+          </ol>
+          <p class="muted"><span class="m">ダークホーン</span>は雪山（エリア4は昼夜、エリア10・11は夜）、<span class="m">おおめだま</span>は密林（エリア10は昼夜など）。</p>
+        </details>
+      </dd>
+    </dl>
+  </li>
+  <li>
+    <p class="name"><b><span class="m">ベリアル</span></b><span>A・悪魔系・配合13回</span></p>
+    <dl>
+      <dt>回復の特性</dt><dd><span class="m">回復のコツ</span>・AI1〜2回行動（1ターンに2回動くことがある）・イオ系のコツ</dd>
+      <dt>回復の技</dt><dd>自分のスキル「<span class="m">イオ＆ドルマ</span>」は攻撃の技。回復させるならスキルを受けつがせる。</dd>
+      <dt>作り方</dt><dd>
+        <details>
+          <summary>13回の作り方を開く</summary>
+          <ol>
+            <li><span class="m">おおめだま</span> × <span class="m">ダークホーン</span> → <strong class="pick"><span class="m">きりさきピエロ</span></strong></li>
+            <li>スライム × <span class="m">きりさきピエロ</span> → <strong class="pick"><span class="m">ダークスライム</span></strong>（スライムは密林 エリア3は昼夜など）</li>
+            <li><span class="m">おおめだま</span> × <span class="m">ダークスライム</span> → <strong class="pick"><span class="m">アークデーモン</span></strong></li>
+            <li>手順9〜11で<span class="m">ボル</span>を作り、<span class="m">どろにんぎょう</span> × <span class="m">ボル</span> → <strong class="pick"><span class="m">ギリメカラ</span></strong></li>
+            <li>手順9〜10でもう1体<span class="m">コングヘッド</span>を作り、<span class="m">おにこぞう</span> × <span class="m">コングヘッド</span> → <strong class="pick"><span class="m">パオーム</span></strong></li>
+            <li><span class="m">リザードキッズ</span> × <span class="m">パオーム</span> → <strong class="pick"><span class="m">アンドレアル</span></strong></li>
+            <li><span class="m">ギリメカラ</span> × <span class="m">アンドレアル</span> → <strong class="pick"><span class="m">グレイトドラゴン</span></strong></li>
+            <li><span class="m">アークデーモン</span> × <span class="m">グレイトドラゴン</span> → <strong class="pick"><span class="m">ベリアル</span></strong>（候補：<span class="m">ベリアル</span> ／ <span class="m">ゆうれい船長</span>）</li>
+          </ol>
+        </details>
+      </dd>
+    </dl>
+  </li>
+</ul>
+<p class="muted">Sランクの<span class="m">ハーゴン</span>（<span class="m">自動HP回復</span>・<span class="m">ザオリク</span>）は配合22回、シドー（<span class="m">回復のコツ</span>・HP回復）は配合28回かかるので、ブオーンJr.の前には入れていません。</p>
+
+<h2><span class="m">メタルキング</span>の手順</h2>
+<p><span class="m">メタルキング</span>は<strong><span class="m">はぐれメタル</span>4体からの4体配合</strong>でしか作れず、<span class="m">はぐれメタル</span>は<span class="m">メタルスライム</span>2体から作ります。捕まえにくいモンスターは入れない約束でしたが、<span class="m">メタルスライム</span>を使わない道は無いので、ここだけは例外です。</p>
+
+<ul class="scout">
+  <li><input type="checkbox" id="s11" aria-label="メタルスライム8体"><div><span class="who"><span class="m">メタルスライム</span> ×8（♂4・♀4）</span><span class="where">雪山 エリア3・7・11（昼夜）。メタルチケットを使うとメタルエリアにもたくさん出る</span></div></li>
+</ul>
+
+<ol class="steps">
+  <li class="step" id="st13"><span class="n">13</span><div>
+    <h3><span class="m">はぐれメタル</span>を作る（4回）</h3>
+    <p class="formula"><span class="m">メタルスライム</span> ♂<span class="x">×</span><span class="m">メタルスライム</span> ♀</p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">はぐれメタル</span></strong> ／ <span class="m">ストーンスライム</span></p>
+    <p class="note">特殊配合「<span class="m">メタルスライム</span>＋<span class="m">メタルスライム</span>」。これを4回やって、<span class="m">はぐれメタル</span>を4体そろえます。メタルエリアで<strong><span class="m">はぐれメタル</span>を直接スカウトできたら</strong>、その分この手順を飛ばせます。</p>
+    <label><input type="checkbox" data-step="st13"> できた</label>
+  </div></li>
+
+  <li class="step" id="st14"><span class="n">14</span><div>
+    <h3><span class="m">はぐれメタル</span>どうしを配合する（2回）</h3>
+    <p class="formula"><span class="m">はぐれメタル</span> ♂<span class="x">×</span><span class="m">はぐれメタル</span> ♀</p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">まどうスライム</span></strong></p>
+    <p class="note">生まれる子の種類は何でもかまいません。大事なのは<strong>親が2体とも<span class="m">はぐれメタル</span></strong>であること。これを2回やって、子を2体（♂と♀）作ります。</p>
+    <label><input type="checkbox" data-step="st14"> できた</label>
+  </div></li>
+
+  <li class="step" id="st15"><span class="n">15</span><div>
+    <h3><span class="m">メタルキング</span>を作る</h3>
+    <p class="formula"><span class="m">まどうスライム</span><span class="x">×</span><span class="m">まどうスライム</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">メタルキング</span></strong> ／ <span class="m">ダークスライム</span></p>
+    <p class="note">4体配合「<span class="m">はぐれメタル</span>×4」。両方の親の、そのまた親が4体とも<span class="m">はぐれメタル</span>なので当てはまります。</p>
+    <label><input type="checkbox" data-step="st15"> できた</label>
+  </div></li>
+</ol>
+
+<div class="box">
+  <h3><span class="m">メタルキング</span>のこと・気をつけること</h3>
   <ul>
-    <li><span class="m">どろにんぎょう</span> × <span class="m">ダークホーン</span> → <strong class="pick"><span class="m">ひょうが魔人</span></strong>（2体作る）</li>
-    <li><span class="m">おおめだま</span> × <span class="m">ガマキャノン</span> → <strong class="pick"><span class="m">ウィングデビル</span></strong></li>
-    <li><span class="m">おにこぞう</span> × <span class="m">ウィングデビル</span> → <strong class="pick"><span class="m">オクトセントリー</span></strong></li>
-    <li><span class="m">どろにんぎょう</span> × <span class="m">オクトセントリー</span> → <strong class="pick"><span class="m">ようがん魔人</span></strong>（上の3段をくり返して2体作る）</li>
-    <li><span class="m">ようがん魔人</span> × <span class="m">ひょうが魔人</span> → 子（<span class="m">デビルアーマー</span>か<span class="m">プロトキラー</span>。どちらでもよい）を2体作る</li>
-    <li>その子どうしを配合 → <strong class="pick"><span class="m">ゴールデンゴーレム</span></strong>（4体配合「<span class="m">ようがん魔人</span>×2＋<span class="m">ひょうが魔人</span>×2」）</li>
+    <li>特性「<span class="m">メタルボディ</span>」で、受けるダメージがとても小さくなります。ほかに「にげあし」「踊り封じブレイク」。スキルは「<span class="m">イオ＆ヒャド</span>」。</li>
+    <li>配合で生まれる子の性別は選べません。<span class="m">はぐれメタル</span>4体が♂2・♀2にならなかったら、<span class="m">メタルスライム</span>を足して作り直します。</li>
+    <li>親はどれも<strong>レベル10以上</strong>が必要です。</li>
   </ul>
-  <p class="muted"><span class="m">ダークホーン</span>は雪山（エリア4は昼夜、エリア10・11は夜）、<span class="m">おおめだま</span>は密林（エリア10は昼夜など）にいます。</p>
 </div>
 
 <h2>全体の形</h2>
@@ -278,7 +421,18 @@ footer a { color: var(--color-muted); }
 ベル ← プークプック × ボル
     └ ボル ← どろにんぎょう × コングヘッド
         └ コングヘッド ← メラゴースト × キラーエイプ
-            └ キラーエイプ ← カバシラー × ガマキャノン</div>
+            └ キラーエイプ ← カバシラー × ガマキャノン
+
+（回復特化）ベル ← プークプック × ボル
+    └ プークプック ← どろにんぎょう × ヘルコンドル
+        └ ヘルコンドル ← カバシラー × よるのていおう
+            └ よるのていおう ← おにこぞう × ワンダーフール
+
+メタルキング ← まどうスライム × まどうスライム（4体配合）
+    ├ まどうスライム ← はぐれメタル × はぐれメタル
+    │   └ はぐれメタル ← メタルスライム × メタルスライム（×2）
+    └ まどうスライム ← はぐれメタル × はぐれメタル
+        └ はぐれメタル ← メタルスライム × メタルスライム（×2）</div>
 
 <h2>メタルチケットは、それまでに手に入る？</h2>
 <p class="answer">答え：<em>運しだいで手に入る</em>。確実な入手はブオーンJr.の後です。</p>
@@ -300,6 +454,7 @@ footer a { color: var(--color-muted); }
   <li>メタルチケットを落とすモンスター：<a href="https://dqmj2p.gorillawiki.jp/entry/862">DQMJ2P攻略wiki（ゴリラwiki）</a></li>
   <li>ウイングタイガーの巣は雪山の後：<a href="https://dswiipspwikips3.jp/dqm2/">ドラクエジョーカー2攻略</a>・<a href="https://dqwiki.com/dqmj2/">ジョーカー2攻略Wiki</a></li>
   <li>メタルエリアの時間・クリア前の中身：<a href="https://wikiwiki.jp/dqdic3rd/">ドラゴンクエスト大辞典を作ろうぜ！！第三版</a></li>
+  <li>スキルの受けつぎ（3つまで・スキルポイントは半分）：<a href="http://capch.net/dqmj2/about/skill.html">ドラクエモンスターズジョーカー2プロ 攻略 広場</a>／回復のコツの効き目：<a href="http://capch.net/dqmj2/capture/tokugi-he.html">同 回復系特技</a></li>
   <li>配合の条件（レベル10以上・♂♀）：<a href="https://game-cap.com/dqmj2/etc/008.php">game-cap.com 配合の基本</a></li>
   <li>雪山の進み方（ブオーンJr.の前にエリア1〜11）：<a href="https://kouryakutsushin.com/dqmj2/chart4.htm">攻略通信 雪山</a></li>
 </ol>
