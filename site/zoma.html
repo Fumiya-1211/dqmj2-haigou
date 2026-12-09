@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大魔王ゾーマのロードマップ（ジョーカー2プロ）</title>
+<style>
+/* Hallmark · macrostructure: Narrative Workflow · tone: utilitarian · anchor hue: 155 (pine green)
+ * nav: none (1ページの手順書) · footer: Ft2 inline single line · enrichment: none (typography only)
+ * Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4
+ */
+:root {
+  --color-paper:   oklch(97.5% 0.006 235);
+  --color-surface: oklch(99.4% 0.003 235);
+  --color-ink:     oklch(24% 0.025 255);
+  --color-ink-2:   oklch(40% 0.02 255);
+  --color-muted:   oklch(52% 0.015 255);
+  --color-rule:    oklch(89% 0.01 245);
+  --color-accent:  oklch(47% 0.11 155);
+  --color-accent-soft: oklch(94% 0.03 155);
+  --color-warn:    oklch(50% 0.13 60);
+  --color-focus:   oklch(47% 0.11 155);
+
+  --font-ui:  "BIZ UDPGothic", "BIZ UDPゴシック", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-num: "BIZ UDGothic", "BIZ UDゴシック", "Consolas", monospace;
+
+  --text-xs: .8125rem; --text-sm: .9375rem; --text-base: 1rem; --text-lg: 1.1875rem;
+  --text-xl: 1.5rem; --text-2xl: 2rem; --text-num: 2.25rem;
+
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 72px;
+  --radius: 6px;
+  --measure: 46rem;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur: 140ms;
+}
+[hidden] { display: none !important; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0; background: var(--color-paper); color: var(--color-ink);
+  font-family: var(--font-ui); font-size: var(--text-base); line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: var(--measure); margin: 0 0 0 clamp(16px, 7vw, 120px); padding: var(--space-2xl) var(--space-md) var(--space-3xl); }
+h1, h2, h3 { font-style: normal; line-height: 1.35; word-break: auto-phrase; overflow-wrap: anywhere; min-width: 0; }
+h1 { font-size: var(--text-2xl); font-weight: 700; margin: 0 0 var(--space-md); letter-spacing: -.01em; }
+h2 { font-size: var(--text-xl); font-weight: 700; margin: var(--space-3xl) 0 var(--space-md); padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
+h3 { font-size: var(--text-lg); font-weight: 700; margin: 0 0 var(--space-xs); }
+p { margin: 0 0 var(--space-md); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.lead { font-size: var(--text-lg); color: var(--color-ink-2); }
+.muted { color: var(--color-muted); font-size: var(--text-sm); }
+.m { white-space: nowrap; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+strong.pick { color: var(--color-accent); text-decoration: underline 2px; text-underline-offset: 4px; }
+
+/* 一番上：目的の2体 */
+.goal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-xl) 0 var(--space-md); }
+.goal div { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
+.goal b { display: block; font-size: var(--text-xl); }
+.goal div > span { color: var(--color-ink-2); font-size: var(--text-sm); }
+
+/* 集めるもの */
+.scout { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.scout li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); }
+.scout .who { font-weight: 700; }
+.scout .where { color: var(--color-ink-2); font-size: var(--text-sm); display: block; }
+input[type=checkbox] { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--color-accent); cursor: pointer; }
+
+/* 手順 */
+.steps { list-style: none; margin: var(--space-lg) 0 0; padding: 0; counter-reset: none; }
+.step { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
+.step .n { font-family: var(--font-num); font-size: var(--text-num); line-height: 1; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.step.done .n { color: var(--color-accent); }
+.step.done h3 { text-decoration: line-through 1px; text-decoration-color: var(--color-muted); }
+.formula { font-size: var(--text-lg); margin: 0 0 var(--space-xs); }
+.formula .x { color: var(--color-muted); padding: 0 .3em; }
+.cand { font-size: var(--text-sm); color: var(--color-ink-2); margin: 0 0 var(--space-xs); }
+.step .note { font-size: var(--text-sm); margin: 0 0 var(--space-xs); }
+.step label { font-size: var(--text-sm); color: var(--color-muted); display: inline-flex; gap: var(--space-xs); align-items: center; cursor: pointer; }
+.step label input { margin: 0; }
+
+.box { border: 1px solid var(--color-rule); background: var(--color-surface); border-radius: var(--radius); padding: var(--space-md) var(--space-lg); margin: var(--space-lg) 0; }
+.box.warn { border-color: var(--color-warn); }
+.box h3 { margin-bottom: var(--space-xs); }
+.box ul, .plain { margin: 0; padding-left: 1.2em; }
+.box .plain { margin: 0 0 var(--space-md); }
+.box li, .plain li { margin: 0 0 var(--space-2xs); }
+
+/* 回復役の候補 */
+.cands { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.cands > li { padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
+.cands .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-sm); margin: 0 0 var(--space-xs); }
+.cands .name b { font-size: var(--text-lg); }
+.cands .name > span { color: var(--color-ink-2); font-size: var(--text-sm); }
+.cands .name .best { color: var(--color-accent); font-weight: 700; }
+.cands dl { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--space-2xs) var(--space-sm); margin: 0; font-size: var(--text-sm); }
+.cands dt { color: var(--color-muted); }
+.cands dd { margin: 0; }
+details { margin: var(--space-xs) 0 0; }
+summary { cursor: pointer; color: var(--color-accent); font-size: var(--text-sm); }
+details ol, details ul { margin: var(--space-xs) 0 0; padding-left: 1.4em; font-size: var(--text-sm); }
+details li { margin: 0 0 var(--space-2xs); }
+
+h3.sub { margin-top: var(--space-xl); }
+.answer { font-size: var(--text-xl); font-weight: 700; margin: var(--space-md) 0; }
+.answer em { font-style: normal; color: var(--color-accent); }
+
+.tree { font-family: var(--font-num); font-size: var(--text-sm); background: var(--color-surface); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); padding: var(--space-md) 0; white-space: pre; overflow-x: auto; line-height: 1.7; }
+
+footer { margin-top: var(--space-3xl); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: var(--text-xs); }
+footer a { color: var(--color-muted); }
+.sources { font-size: var(--text-xs); color: var(--color-muted); padding-left: 1.2em; }
+
+@media (max-width: 560px) {
+  main { margin: 0; padding-top: var(--space-xl); }
+  .goal { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .cands dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cands dd { margin: 0 0 var(--space-xs); }
+  .step { grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-sm); }
+  .step .n { font-size: var(--text-xl); }
+  h1 { font-size: var(--text-xl); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<h1><span class="m">大魔王ゾーマ</span>を、<span class="m">バルザック</span>のお供に作る</h1>
+<p class="lead">ジョーカー2 <strong>プロフェッショナル</strong>。今いるモンスターに加えて、雪山までで捕まえられるモンスター（<span class="m">ギガンテス</span>・<span class="m">パオーム</span>を含む）から、<strong>配合26回</strong>で<span class="m">大魔王ゾーマ</span>（SSランク）を作る道筋です。<a href="./">配合表のトップへ戻る</a></p>
+
+<div class="goal">
+  <div><b><span class="m">大魔王ゾーマ</span></b><span>SSランク・ふつうの大きさ。<span class="m">バルザック</span>と一緒にパーティーに入る</span></div>
+  <div><b>かしこさ1000</b><span>上限。MP600。1ターンに1〜2回動く</span></div>
+  <div><b>配合26回</b><span><span class="m">シドー</span>（16回）＋<span class="m">ワイトキング</span>（9回）＋最後の1回</span></div>
+</div>
+
+<div class="box">
+  <h3>できあがる<span class="m">ゾーマ</span></h3>
+  <ul>
+    <li><strong>攻撃魔法</strong>：<span class="m">マヒャド</span>・<span class="m">マヒャデドス</span>・<span class="m">ビッグバン</span>（スキル「<span class="m">ゾーマ</span>」）、<span class="m">ライデイン</span>・<span class="m">ギガデイン</span>（スキル「ゆうき」）</li>
+    <li><strong>回復（おまけ）</strong>：<span class="m">べホイマ</span>（「<span class="m">ゾーマ</span>」）、<span class="m">ベホマラー</span>（味方全員。「ゆうき」）</li>
+    <li><strong><span class="m">バルザック</span>の火力アップ</strong>：<span class="m">バイキルト</span>（スキル「サムライ」）</li>
+    <li><strong>特性</strong>：AI1～2回行動・<span class="m">つねにマホカンタ</span>（呪文をいつもはね返す）・<span class="m">いきなりインテ</span>（戦いの始めにかしこさが上がる）・<span class="m">ヒャドブレイク</span></li>
+  </ul>
+  <p>スキルポイントは次の順に振るのがおすすめです。</p>
+  <ol class="plain">
+    <li>「<span class="m">ゾーマ</span>」を19まで：<span class="m">マヒャド</span>（9）・<span class="m">べホイマ</span>（19）</li>
+    <li>「ゆうき」を30まで：<span class="m">ライデイン</span>（5）・<span class="m">ベホマラー</span>（10）・<span class="m">ギガデイン</span>（30）</li>
+    <li>「サムライ」を31まで：<span class="m">バイキルト</span>（31）</li>
+    <li>「<span class="m">ゾーマ</span>」を60まで：<span class="m">マヒャデドス</span>（60）</li>
+  </ol>
+</div>
+
+<div class="box warn">
+  <h3>全体の形と、毎回守る決まり</h3>
+  <ul>
+    <li><span class="m">ゾーマ</span>は「<strong><span class="m">シドー</span> × <span class="m">ワイトキング</span></strong>」の特殊配合です。<span class="m">シドー</span>は「<span class="m">ハーゴン</span> × <span class="m">魔王の使い</span>」、<span class="m">ハーゴン</span>は「<span class="m">デュラン</span> × <span class="m">ワイトキング</span>」なので、<strong><span class="m">ワイトキング</span>は2体</strong>要ります（1体目は<span class="m">ハーゴン</span>の材料、2体目は<span class="m">ゾーマ</span>の材料）。</li>
+    <li>親は<strong>2体ともレベル10以上</strong>、<strong>♂と♀を1体ずつ</strong>。生まれる性別は選べないので、子の性別を見てから相手を決めます。</li>
+    <li><span class="m">シドー</span>はメガボディ（2枠）なので、<span class="m">バルザック</span>と同じパーティーには入りません。レベル10に上げるときは、ほかの仲間と組みます。</li>
+    <li>パート1・2・4はどの順でも進められます（パート3は1と2の後）。<span class="m">ゾーマ</span>のスキルを決めるのはパート4だけです。</li>
+  </ul>
+</div>
+
+<h2>集めるもの（スカウト27体）</h2>
+<ul class="scout">
+  <li><input type="checkbox" id="zs1" aria-label="メラゴースト7体"><div><span class="who"><span class="m">メラゴースト</span> ×7</span><span class="where">平原 エリア8（昼夜）、エリア1・4・6（夜）</span></div></li>
+  <li><input type="checkbox" id="zs2" aria-label="カバシラー5体"><div><span class="who"><span class="m">カバシラー</span> ×5</span><span class="where">密林 エリア9・11（夜）</span></div></li>
+  <li><input type="checkbox" id="zs3" aria-label="スライム4体"><div><span class="who"><span class="m">スライム</span> ×4</span><span class="where">密林 エリア3（昼夜）など</span></div></li>
+  <li><input type="checkbox" id="zs4" aria-label="パオーム4体"><div><span class="who"><span class="m">パオーム</span> ×4（Bランク）</span><span class="where">密林 エリア9（夜）</span></div></li>
+  <li><input type="checkbox" id="zs5" aria-label="ガマキャノン3体"><div><span class="who"><span class="m">ガマキャノン</span> ×3（Cランク）</span><span class="where">密林 エリア7（夜）</span></div></li>
+  <li><input type="checkbox" id="zs6" aria-label="アルミラージ2体"><div><span class="who"><span class="m">アルミラージ</span> ×2</span><span class="where">雪山 エリア2・5・6</span></div></li>
+  <li><input type="checkbox" id="zs7" aria-label="おおめだま1体"><div><span class="who"><span class="m">おおめだま</span> ×1</span><span class="where">密林 エリア10（昼夜）など</span></div></li>
+  <li><input type="checkbox" id="zs8" aria-label="ギガンテス1体"><div><span class="who"><span class="m">ギガンテス</span> ×1（Aランク）</span><span class="where">雪山 エリア4・8（昼）</span></div></li>
+</ul>
+<p class="muted">数は、配合で使う親の数です。性別が合わずにやり直すと、そのぶん多く要ります。</p>
+
+<h2>パート1：<span class="m">ワイトキング</span>①（<span class="m">ハーゴン</span>の材料・配合7回）</h2>
+<p>ゾンビ系の<span class="m">ワイトキング</span>を作ります。ここで作る<span class="m">ワイトキング</span>のスキルは何でもかまいません。</p>
+<ol class="steps">
+  <li class="step" id="z1"><span class="n">1</span><div>
+    <h3><span class="m">キラーエイプ</span>を作る</h3>
+    <p class="formula"><span class="m">カバシラー</span><span class="x">×</span><span class="m">ガマキャノン</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">キラーエイプ</span></strong> ／ <span class="m">タイガーランス</span> ／ <span class="m">リザードキッズ</span></p>
+    <label><input type="checkbox" data-step="z1"> できた</label>
+  </div></li>
+  <li class="step" id="z2"><span class="n">2</span><div>
+    <h3><span class="m">コングヘッド</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">キラーエイプ</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">コングヘッド</span></strong> ／ <span class="m">グランドシャーク</span> ／ <span class="m">くさった死体</span> ／ <span class="m">ドラキー</span></p>
+    <label><input type="checkbox" data-step="z2"> できた</label>
+  </div></li>
+  <li class="step" id="z3"><span class="n">3</span><div>
+    <h3><span class="m">ナイトリッチ</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">コングヘッド</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ナイトリッチ</span></strong> ／ <span class="m">おおがらす</span> ／ <span class="m">ドラキー</span></p>
+    <label><input type="checkbox" data-step="z3"> できた</label>
+  </div></li>
+  <li class="step" id="z4"><span class="n">4</span><div>
+    <h3><span class="m">フラワーゾンビ</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">パオーム</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">フラワーゾンビ</span></strong> ／ <span class="m">ギガンテス</span> ／ <span class="m">わらいぶくろ</span></p>
+    <label><input type="checkbox" data-step="z4"> できた</label>
+  </div></li>
+  <li class="step" id="z5"><span class="n">5</span><div>
+    <h3><span class="m">なげきのぼうれい</span>を作る</h3>
+    <p class="formula"><span class="m">ナイトリッチ</span><span class="x">×</span><span class="m">フラワーゾンビ</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">なげきのぼうれい</span></strong> ／ <span class="m">ギガミュータント</span> ／ <span class="m">フラワーゾンビ</span></p>
+    <p class="note">特殊配合です。</p>
+    <label><input type="checkbox" data-step="z5"> できた</label>
+  </div></li>
+  <li class="step" id="z6"><span class="n">6</span><div>
+    <h3><span class="m">バブルキング</span>を作る</h3>
+    <p class="formula"><span class="m">スライム</span><span class="x">×</span><span class="m">パオーム</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">バブルキング</span></strong> ／ <span class="m">ギガンテス</span> ／ <span class="m">ゴースト</span></p>
+    <label><input type="checkbox" data-step="z6"> できた</label>
+  </div></li>
+  <li class="step" id="z7"><span class="n">7</span><div>
+    <h3><span class="m">ワイトキング</span>を作る（1体目）</h3>
+    <p class="formula"><span class="m">バブルキング</span><span class="x">×</span><span class="m">なげきのぼうれい</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ワイトキング</span></strong> ／ <span class="m">バッファロン</span></p>
+    <p class="note">特殊配合です。</p>
+    <label><input type="checkbox" data-step="z7"> できた</label>
+  </div></li>
+</ol>
+
+<h2>パート2：<span class="m">デュラン</span>（<span class="m">ハーゴン</span>の材料・配合6回）</h2>
+<p>悪魔系の<span class="m">デュラン</span>を作ります。</p>
+<ol class="steps">
+  <li class="step" id="z8"><span class="n">8</span><div>
+    <h3><span class="m">キラーエイプ</span>を作る</h3>
+    <p class="formula"><span class="m">カバシラー</span><span class="x">×</span><span class="m">ガマキャノン</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">キラーエイプ</span></strong> ／ <span class="m">タイガーランス</span> ／ <span class="m">リザードキッズ</span></p>
+    <label><input type="checkbox" data-step="z8"> できた</label>
+  </div></li>
+  <li class="step" id="z9"><span class="n">9</span><div>
+    <h3><span class="m">コングヘッド</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">キラーエイプ</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">コングヘッド</span></strong> ／ <span class="m">グランドシャーク</span> ／ <span class="m">くさった死体</span> ／ <span class="m">ドラキー</span></p>
+    <label><input type="checkbox" data-step="z9"> できた</label>
+  </div></li>
+  <li class="step" id="z10"><span class="n">10</span><div>
+    <h3><span class="m">スライムベホマズン</span>を作る</h3>
+    <p class="formula"><span class="m">スライム</span><span class="x">×</span><span class="m">コングヘッド</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">スライムベホマズン</span></strong> ／ <span class="m">おおがらす</span> ／ <span class="m">コドラ</span></p>
+    <label><input type="checkbox" data-step="z10"> できた</label>
+  </div></li>
+  <li class="step" id="z11"><span class="n">11</span><div>
+    <h3><span class="m">炎の戦士</span>を作る</h3>
+    <p class="formula"><span class="m">カバシラー</span><span class="x">×</span><span class="m">スライムベホマズン</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">炎の戦士</span></strong> ／ <span class="m">バブルキング</span> ／ <span class="m">リザードキッズ</span></p>
+    <label><input type="checkbox" data-step="z11"> できた</label>
+  </div></li>
+  <li class="step" id="z12"><span class="n">12</span><div>
+    <h3><span class="m">ブリザードマン</span>を作る</h3>
+    <p class="formula"><span class="m">カバシラー</span><span class="x">×</span><span class="m">パオーム</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ブリザードマン</span></strong> ／ <span class="m">ギガンテス</span> ／ <span class="m">リザードキッズ</span></p>
+    <label><input type="checkbox" data-step="z12"> できた</label>
+  </div></li>
+  <li class="step" id="z13"><span class="n">13</span><div>
+    <h3><span class="m">デュラン</span>を作る</h3>
+    <p class="formula"><span class="m">炎の戦士</span><span class="x">×</span><span class="m">ブリザードマン</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">デュラン</span></strong> ／ <span class="m">ブリザードマン</span> ／ <span class="m">ウパソルジャー</span></p>
+    <p class="note">特殊配合です。</p>
+    <label><input type="checkbox" data-step="z13"> できた</label>
+  </div></li>
+</ol>
+
+<h2>パート3：<span class="m">シドー</span>（配合3回）</h2>
+<p>パート1・2ができたら進めます。</p>
+<ol class="steps">
+  <li class="step" id="z14"><span class="n">14</span><div>
+    <h3><span class="m">ハーゴン</span>を作る</h3>
+    <p class="formula"><span class="m">デュラン</span><span class="x">×</span><span class="m">ワイトキング</span>（1体目）</p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ハーゴン</span></strong></p>
+    <p class="note">特殊配合です。</p>
+    <label><input type="checkbox" data-step="z14"> できた</label>
+  </div></li>
+  <li class="step" id="z15"><span class="n">15</span><div>
+    <h3><span class="m">魔王の使い</span>を作る</h3>
+    <p class="formula"><span class="m">おおめだま</span><span class="x">×</span><span class="m">ギガンテス</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">魔王の使い</span></strong> ／ <span class="m">バッファロン</span> ／ <span class="m">コドラ</span></p>
+    <label><input type="checkbox" data-step="z15"> できた</label>
+  </div></li>
+  <li class="step" id="z16"><span class="n">16</span><div>
+    <h3><span class="m">シドー</span>を作る</h3>
+    <p class="formula"><span class="m">魔王の使い</span><span class="x">×</span><span class="m">ハーゴン</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">シドー</span></strong> ／ <span class="m">ライオネック</span></p>
+    <p class="note">特殊配合です。<span class="m">シドー</span>はメガボディ（2枠）です。</p>
+    <label><input type="checkbox" data-step="z16"> できた</label>
+  </div></li>
+</ol>
+
+<h2>パート4：<span class="m">ワイトキング</span>②（<span class="m">ゾーマ</span>の材料・配合9回）</h2>
+<p><span class="m">ゾーマ</span>に渡すスキルをここで集めます。<strong><span class="m">キラーエイプ</span>の「サムライ」（<span class="m">バイキルト</span>）を最後まで受けつぎ</strong>、最後に<span class="m">キングスライム</span>の「ゆうき」（<span class="m">ギガデイン</span>・<span class="m">ベホマラー</span>）を足します。</p>
+<ol class="steps">
+  <li class="step" id="z17"><span class="n">17</span><div>
+    <h3><span class="m">キラーエイプ</span>を作る</h3>
+    <p class="formula"><span class="m">カバシラー</span><span class="x">×</span><span class="m">ガマキャノン</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">キラーエイプ</span></strong> ／ <span class="m">タイガーランス</span> ／ <span class="m">リザードキッズ</span></p>
+    <p class="note"><span class="m">キラーエイプ</span>のスキル「サムライ」を、ここから<span class="m">ワイトキング</span>まで運びます。</p>
+    <label><input type="checkbox" data-step="z17"> できた</label>
+  </div></li>
+  <li class="step" id="z18"><span class="n">18</span><div>
+    <h3><span class="m">コングヘッド</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">キラーエイプ</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">コングヘッド</span></strong> ／ <span class="m">グランドシャーク</span> ／ <span class="m">くさった死体</span> ／ <span class="m">ドラキー</span></p>
+    <p class="note">スキル「サムライ」（<span class="m">バイキルト</span>）を<strong>受けつぐ</strong>。</p>
+    <label><input type="checkbox" data-step="z18"> できた</label>
+  </div></li>
+  <li class="step" id="z19"><span class="n">19</span><div>
+    <h3><span class="m">ナイトリッチ</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">コングヘッド</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ナイトリッチ</span></strong> ／ <span class="m">おおがらす</span> ／ <span class="m">ドラキー</span></p>
+    <p class="note">スキル「サムライ」（<span class="m">バイキルト</span>）を<strong>受けつぐ</strong>。</p>
+    <label><input type="checkbox" data-step="z19"> できた</label>
+  </div></li>
+  <li class="step" id="z20"><span class="n">20</span><div>
+    <h3><span class="m">フラワーゾンビ</span>を作る</h3>
+    <p class="formula"><span class="m">メラゴースト</span><span class="x">×</span><span class="m">パオーム</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">フラワーゾンビ</span></strong> ／ <span class="m">ギガンテス</span> ／ <span class="m">わらいぶくろ</span></p>
+    <label><input type="checkbox" data-step="z20"> できた</label>
+  </div></li>
+  <li class="step" id="z21"><span class="n">21</span><div>
+    <h3><span class="m">なげきのぼうれい</span>を作る</h3>
+    <p class="formula"><span class="m">ナイトリッチ</span><span class="x">×</span><span class="m">フラワーゾンビ</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">なげきのぼうれい</span></strong> ／ <span class="m">ギガミュータント</span> ／ <span class="m">フラワーゾンビ</span></p>
+    <p class="note">特殊配合です。スキル「サムライ」（<span class="m">バイキルト</span>）を<strong>受けつぐ</strong>。</p>
+    <label><input type="checkbox" data-step="z21"> できた</label>
+  </div></li>
+  <li class="step" id="z22"><span class="n">22</span><div>
+    <h3><span class="m">もりもりスライム</span>を作る（2体・♂と♀を1体ずつ）</h3>
+    <p class="formula"><span class="m">スライム</span><span class="x">×</span><span class="m">アルミラージ</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">もりもりスライム</span></strong> ／ <span class="m">せみもぐら</span> ／ <span class="m">コドラ</span></p>
+    <p class="note">2回やって2体作ります。</p>
+    <label><input type="checkbox" data-step="z22"> できた</label>
+  </div></li>
+  <li class="step" id="z23"><span class="n">23</span><div>
+    <h3><span class="m">キングスライム</span>を作る</h3>
+    <p class="formula"><span class="m">もりもりスライム</span><span class="x">×</span><span class="m">もりもりスライム</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">キングスライム</span></strong> ／ <span class="m">メタルライダー</span></p>
+    <p class="note">同じ種類どうしの特殊配合です。<span class="m">キングスライム</span>はスキル「ゆうき」を持っています。</p>
+    <label><input type="checkbox" data-step="z23"> できた</label>
+  </div></li>
+  <li class="step" id="z24"><span class="n">24</span><div>
+    <h3><span class="m">ワイトキング</span>を作る（2体目）</h3>
+    <p class="formula"><span class="m">なげきのぼうれい</span><span class="x">×</span><span class="m">キングスライム</span></p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">ワイトキング</span></strong> ／ <span class="m">イノブタマン</span></p>
+    <p class="note">特殊配合です。スキルは<strong>「サムライ」と「ゆうき」を受けつぐ</strong>（3つ目は何でもよい）。</p>
+    <label><input type="checkbox" data-step="z24"> できた</label>
+  </div></li>
+</ol>
+
+<h2>パート5：<span class="m">大魔王ゾーマ</span>（配合1回）</h2>
+<p><span class="m">シドー</span>と<span class="m">ワイトキング</span>②がそろったら、最後の配合です。</p>
+<ol class="steps">
+  <li class="step" id="z25"><span class="n">25</span><div>
+    <h3><span class="m">大魔王ゾーマ</span>を作る</h3>
+    <p class="formula"><span class="m">シドー</span><span class="x">×</span><span class="m">ワイトキング</span>（2体目）</p>
+    <p class="cand">出てくる候補：<strong class="pick"><span class="m">大魔王ゾーマ</span></strong></p>
+    <p class="note">特殊配合です。スキルは<strong>「<span class="m">ゾーマ</span>」（<span class="m">ゾーマ</span>のもの）・「ゆうき」・「サムライ」の3つを残す</strong>。</p>
+    <label><input type="checkbox" data-step="z25"> できた</label>
+  </div></li>
+</ol>
+
+<div class="box">
+  <h3>困ったとき</h3>
+  <ul>
+    <li><strong><span class="m">パオーム</span>が捕まえにくい</strong>：配合表のトップの手順1〜3（<span class="m">ギャオース</span> → <span class="m">ヘルダイバー</span> → <span class="m">パオーム</span>）でも作れます。1体につき配合3回増えます。</li>
+    <li><strong>候補に出てこない</strong>：この道筋は、配合の決まりから計算したものです。ゲームの中で候補が違ったら、ゲームのほうが正しいです。出てきた候補を教えてもらえれば、道を組み直します。</li>
+    <li><strong>途中で強くしておきたい</strong>：パート3の<span class="m">シドー</span>ができた時点で、すでにSランクです。ただメガボディなので、<span class="m">バルザック</span>のお供にはなりません。</li>
+  </ul>
+</div>
+
+<h2>出典</h2>
+<ol class="sources">
+  <li>配合例・特殊配合・生息地・スキルの中身：<a href="https://dq-gh.com/dqmj2/">dq-gh.com ジョーカー2</a>（プロ版のモンスター一覧・スキル一覧・配合の決まり・地図）</li>
+  <li>能力の上限・体の大きさ：<a href="http://capch.net/dqmj2/book/index-all-p.html">攻略広場 モンスターの限界値一覧（プロ）</a></li>
+  <li>スキルの受けつぎ（3つまで）：<a href="http://capch.net/dqmj2/about/skill.html">ドラクエモンスターズジョーカー2プロ 攻略 広場</a></li>
+</ol>
+<footer>2026-12-09 作成（プロフェッショナル版のデータ）。ゲームの中で候補が違ったら、それが正しいので教えてください。</footer>
+</main>
+<script>
+(() => {
+  const KEY = 'dqmj2p-zoma-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  const boxes = document.querySelectorAll('input[type=checkbox]');
+  const paint = (b) => {
+    const st = b.dataset.step && document.getElementById(b.dataset.step);
+    if (st) st.classList.toggle('done', b.checked);
+  };
+  boxes.forEach((b, i) => {
+    const id = b.id || b.dataset.step || ('cb' + i);
+    b.checked = !!saved[id];
+    paint(b);
+    b.addEventListener('change', () => {
+      saved[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      paint(b);
+    });
+  });
+})();
+</script>
+</body>
+</html>
